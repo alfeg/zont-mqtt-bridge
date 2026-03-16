@@ -1,0 +1,39 @@
+{
+  "name": "zont-mqtt-bridge",
+  "version": "1.0.0",
+  "description": "Bridge a ZONT LOCAL WebSocket device to MQTT with Home Assistant discovery.",
+  "license": "UNLICENSED",
+  "main": "dist/zont-mqtt-bridge.js",
+  "types": "dist/zont-mqtt-bridge.d.ts",
+  "bin": {
+    "zont-mqtt-bridge": "dist/zont-mqtt-bridge.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "start": "node dist/zont-mqtt-bridge.js",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": [
+    "zont",
+    "mqtt",
+    "home-assistant",
+    "bridge",
+    "heating"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mqtt": "^5.15.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.4.0",
+    "typescript": "^5.9.3"
+  }
+}
